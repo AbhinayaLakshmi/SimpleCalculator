@@ -38,10 +38,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun calculate(operator: Char) {
 
-        val n1 = num1.text.toString().toDouble()
-        val n2 = num2.text.toString().toDouble()
+        val n1Text = num1.text.toString()
+        val n2Text = num2.text.toString()
 
-        val res = when(operator) {
+        if (n1Text.isEmpty() || n2Text.isEmpty()) {
+            result.text = "Please enter both numbers"
+            return
+        }
+
+        val n1 = n1Text.toDouble()
+        val n2 = n2Text.toDouble()
+
+        val res = when (operator) {
 
             '+' -> n1 + n2
             '-' -> n1 - n2
@@ -51,6 +59,6 @@ class MainActivity : AppCompatActivity() {
             else -> 0.0
         }
 
-        result.text = "Result: $res"
+        result.text = "Result: $n1 $operator $n2 = $res"
     }
 }
